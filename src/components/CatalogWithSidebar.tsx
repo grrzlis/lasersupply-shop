@@ -5,6 +5,7 @@ import { Product } from '@/types/product';
 import { CATEGORIES } from '@/lib/categories';
 import type { Category } from '@/types/category';
 import { ProductCard } from './ProductCard';
+import { ProductModal } from './ProductModal';
 import { Locale } from '@/lib/i18n';
 import { PRODUCTS } from '@/lib/products';
 
@@ -26,6 +27,7 @@ export function CatalogWithSidebar({
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [activeBrand, setActiveBrand] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [hashProduct, setHashProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     const handleCategoryEvent = (event: Event) => {
@@ -47,7 +49,15 @@ export function CatalogWithSidebar({
 
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && hash.startsWith('cat_')) setActiveCategory(hash);
+      if (!hash) return;
+      if (hash.startsWith('cat_')) {
+        setActiveCategory(hash);
+        return;
+      }
+      const matched = products.find((p) => p.id === hash);
+      if (matched) {
+        setHashProduct(matched);
+      }
     };
 
     window.addEventListener('filter-category', handleCategoryEvent);
@@ -62,7 +72,17 @@ export function CatalogWithSidebar({
       window.removeEventListener('catalog-search', handleSearch);
       window.removeEventListener('hashchange', handleHash);
     };
-  }, []);
+  }, [products]);
+
+  const handleCloseHashModal = () => {
+    setHashProduct(null);
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const hash = window.location.hash.replace('#', '');
+      if (products.some((p) => p.id === hash)) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+  };
 
   const visibleCategories = CATEGORIES.filter((cat) => {
     if (cat.id === 'all') return true;
@@ -220,6 +240,13 @@ export function CatalogWithSidebar({
           </div>
         )}
       </div>
+
+      <ProductModal
+        product={hashProduct}
+        locale={locale}
+        isOpen={Boolean(hashProduct)}
+        onClose={handleCloseHashModal}
+      />
     </section>
   );
 }

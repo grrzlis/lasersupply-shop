@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import posthog from 'posthog-js';
 import { useCartStore } from '@/lib/cart-store';
 import { X, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
 import Image from 'next/image';
@@ -15,17 +16,21 @@ export function SlideOverCart({ locale = 'en' }: { locale?: Locale }) {
   const handleCheckout = async () => {
     if (items.length === 0) return;
     setLoading(true);
+    posthog.capture('begin_checkout', {
+      total_price: getTotalPrice(),
+      item_count: items.reduce((sum, item) => sum + item.quantity, 0),
+      currency: 'EUR',
+      locale,
+    });
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          locale,
           items: items.map((i) => ({
             id: i.product.id,
-            name: i.product.name,
-            price: i.product.price,
             quantity: i.quantity,
-            images: i.product.images,
           })),
         }),
       });

@@ -10,6 +10,138 @@ import { messages } from '@/lib/translations';
 import { laserTypeLabel, settingLabel } from '@/lib/laser-type';
 import { specLabel } from '@/lib/spec-label';
 
+function renderInlineBold(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx} className="font-semibold text-[#242423]">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
+function renderFormattedDescription(text: string) {
+  const lines = text.split(/\r?\n/);
+  const nodes: React.ReactNode[] = [];
+  let listItems: string[] = [];
+
+  const flushList = (keyPrefix: number) => {
+    if (listItems.length === 0) return;
+    nodes.push(
+      <ul key={`ul-${keyPrefix}`} className="list-disc pl-5 space-y-1">
+        {listItems.map((item, idx) => (
+          <li key={idx}>{renderInlineBold(item)}</li>
+        ))}
+      </ul>
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(idx);
+      return;
+    }
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      listItems.push(line.slice(2).trim());
+      return;
+    }
+    flushList(idx);
+    if (line.startsWith('#### ')) {
+      nodes.push(
+        <h4 key={idx} className="text-xs font-bold uppercase tracking-wider text-[#242423] pt-2">
+          {renderInlineBold(line.slice(5).trim())}
+        </h4>
+      );
+    } else if (line.startsWith('### ')) {
+      nodes.push(
+        <h3 key={idx} className="text-sm font-bold text-[#242423] pt-1">
+          {renderInlineBold(line.slice(4).trim())}
+        </h3>
+      );
+    } else {
+      nodes.push(<p key={idx}>{renderInlineBold(line)}</p>);
+    }
+  });
+  flushList(lines.length);
+  return nodes;
+}
+
+const successBannerCopy: Record<Locale, { title: string; body: string }> = {
+  en: {
+    title: 'Thank you! Your order is confirmed.',
+    body: 'We have received your payment and will email your tracking number once dispatched.',
+  },
+  lt: {
+    title: 'Ačiū! Jūsų užsakymas patvirtintas.',
+    body: 'Gavome jūsų apmokėjimą. Išsiuntę prekes atsiųsime siuntos sekimo numerį el. paštu.',
+  },
+  de: {
+    title: 'Vielen Dank! Ihre Bestellung ist bestätigt.',
+    body: 'Wir haben Ihre Zahlung erhalten und senden Ihnen die Sendungsnummer per E-Mail.',
+  },
+  fr: {
+    title: 'Merci ! Votre commande est confirmée.',
+    body: 'Nous avons bien reçu votre paiement et vous enverrons le numéro de suivi par e-mail.',
+  },
+  es: {
+    title: '¡Gracias! Tu pedido está confirmado.',
+    body: 'Hemos recibido tu pago y te enviaremos el número de seguimiento por correo.',
+  },
+  pl: {
+    title: 'Dziękujemy! Twoje zamówienie zostało potwierdzone.',
+    body: 'Otrzymaliśmy płatność. Numer przesyłki wyślemy e-mailem po nadaniu paczki.',
+  },
+  lv: {
+    title: 'Paldies! Jūsu pasūtījums ir apstiprināts.',
+    body: 'Esam saņēmuši maksājumu un nosūtīsim izsekošanas numuru uz e-pastu pēc izsūtīšanas.',
+  },
+  et: {
+    title: 'Aitäh! Teie tellimus on kinnitatud.',
+    body: 'Oleme makse kätte saanud ja saadame jälgimisnumbri e-postiga pärast väljasaatmist.',
+  },
+};
+
+export function OrderSuccessBanner({ locale = 'en' }: { locale?: Locale }) {
+  const [visible, setVisible] = React.useState(true);
+  const clearCart = useCartStore((state) => state.clearCart);
+  const copy = successBannerCopy[locale] || successBannerCopy.en;
+
+  React.useEffect(() => {
+    clearCart();
+  }, [clearCart]);
+
+  if (!visible) return null;
+
+  return (
+    <div className="bg-emerald-50 border-b border-emerald-200 text-emerald-950">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-3.5 flex items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <span className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <Check className="w-4 h-4" />
+          </span>
+          <div className="text-sm">
+            <span className="font-bold mr-2">{copy.title}</span>
+            <span className="text-emerald-900">{copy.body}</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setVisible(false)}
+          className="p-1 text-emerald-800 hover:text-emerald-950 shrink-0"
+          aria-label="Close"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function ProductModal({
   product,
   locale = 'en',
@@ -21,24 +153,33 @@ export function ProductModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const { addItem } = useCartStore();
+  const { addItem, openCart } = useCartStore();
   const [added, setAdded] = React.useState(false);
   const [selectedImgIdx, setSelectedImgIdx] = React.useState(0);
   const t = messages[locale] || messages.en;
+
+  React.useEffect(() => {
+    setSelectedImgIdx(0);
+    setAdded(false);
+  }, [product?.id]);
 
   if (!isOpen || !product) return null;
 
   const handleAdd = () => {
     addItem(product, 1);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1400);
+    openCart();
+    onClose();
   };
 
   const title = product.name_i18n?.[locale] || product.name;
   const fullDesc = product.full_description_i18n?.[locale] || product.full_description || product.description_i18n?.[locale] || product.description;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+      onClick={onClose}
+    >
       <div 
         className="bg-[#ffffff] text-[#242423] w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-[#e5e5e5] shadow-2xl relative flex flex-col"
         onClick={(e) => e.stopPropagation()}
@@ -136,10 +277,8 @@ export function ProductModal({
               </div>
 
               {/* Comprehensive Description Body */}
-              <div className="text-sm text-[#444444] leading-relaxed space-y-3 prose prose-sm max-w-none max-h-60 overflow-y-auto pr-2">
-                <div className="whitespace-pre-line font-sans">
-                  {fullDesc}
-                </div>
+              <div className="text-sm text-[#444444] leading-relaxed space-y-2 max-h-60 overflow-y-auto pr-2">
+                {renderFormattedDescription(fullDesc)}
               </div>
 
               {/* Specs Grid */}

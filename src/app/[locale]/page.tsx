@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/Navbar';
 import { SlideOverCart } from '@/components/SlideOverCart';
 import { CatalogWithSidebar } from '@/components/CatalogWithSidebar';
+import { OrderSuccessBanner } from '@/components/ProductModal';
 import { CategoryShowcase, NewsletterBand } from '@/components/CategoryShowcase';
 import { BackToTop } from '@/components/BackToTop';
 import { PRODUCTS } from '@/lib/products';
@@ -51,11 +52,12 @@ export default async function LocalizedHomePage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ code?: string }>;
+  searchParams?: Promise<{ code?: string; success?: string; session_id?: string }>;
 }) {
   const resolvedParams = await params;
   const resolvedSearchParams = searchParams ? await searchParams : {};
   const authCode = resolvedSearchParams?.code;
+  const isSuccess = resolvedSearchParams?.success === 'true';
   const locale = (locales.includes(resolvedParams.locale as Locale)
     ? resolvedParams.locale
     : defaultLocale) as Locale;
@@ -165,6 +167,7 @@ export default async function LocalizedHomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar locale={locale} />
+      {isSuccess && <OrderSuccessBanner locale={locale} />}
       <SlideOverCart locale={locale} />
       <BackToTop label={locale === 'lt' ? 'Į viršų' : 'Back to top'} />
 
