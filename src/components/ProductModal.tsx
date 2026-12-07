@@ -7,7 +7,7 @@ import { X, Check, Gauge, ShieldCheck, Truck, Wrench, ChevronRight } from 'lucid
 import Image from 'next/image';
 import { Locale } from '@/lib/i18n';
 import { messages } from '@/lib/translations';
-import { laserTypeLabel, settingLabel } from '@/lib/laser-type';
+import { laserTypeLabel, settingLabel, badgeLabel } from '@/lib/laser-type';
 import { specLabel } from '@/lib/spec-label';
 
 function renderInlineBold(text: string) {
@@ -133,7 +133,7 @@ export function OrderSuccessBanner({ locale = 'en' }: { locale?: Locale }) {
           type="button"
           onClick={() => setVisible(false)}
           className="p-1 text-emerald-800 hover:text-emerald-950 shrink-0"
-          aria-label="Close"
+          aria-label={{ en: 'Close', lt: 'Uždaryti', de: 'Schließen', fr: 'Fermer', es: 'Cerrar', pl: 'Zamknij', lv: 'Aizvērt', et: 'Sulge' }[locale] || 'Close'}
         >
           <X className="w-4 h-4" />
         </button>
@@ -207,7 +207,7 @@ export function ProductModal({
               />
               {product.badge && (
                 <span className="absolute top-3 left-3 bg-[#f5cb5c] text-[#242423] font-extrabold text-[11px] tracking-tight px-2.5 py-1 uppercase border border-[#242423]/10">
-                  {product.badge}
+                  {badgeLabel(product.badge, locale)}
                 </span>
               )}
             </div>

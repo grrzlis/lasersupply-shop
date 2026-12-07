@@ -169,7 +169,20 @@ export default async function LocalizedHomePage({
       <Navbar locale={locale} />
       {isSuccess && <OrderSuccessBanner locale={locale} />}
       <SlideOverCart locale={locale} />
-      <BackToTop label={locale === 'lt' ? 'Į viršų' : 'Back to top'} />
+      <BackToTop
+        label={
+          {
+            en: 'Back to top',
+            lt: 'Į viršų',
+            de: 'Nach oben',
+            fr: 'Haut de page',
+            es: 'Volver arriba',
+            pl: 'Do góry',
+            lv: 'Uz augšu',
+            et: 'Tagasi üles',
+          }[locale] || 'Back to top'
+        }
+      />
 
       <section className="relative w-full min-h-[380px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden bg-[#1b283a]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -217,7 +230,7 @@ export default async function LocalizedHomePage({
 
         <section className="grid lg:grid-cols-[280px_1fr] bg-white overflow-hidden">
           <div className="bg-[#9f241d] text-white p-8 flex flex-col justify-end min-h-[220px]">
-            <div className="text-[72px] font-black leading-none">ES</div>
+            <div className="text-[72px] font-black leading-none">{locale === 'lt' ? 'ES' : 'EU'}</div>
             <p className="mt-2 text-[15px] font-semibold">{copy.warehouse}</p>
           </div>
           <div className="p-8 sm:p-10">
@@ -243,7 +256,7 @@ export default async function LocalizedHomePage({
           <div>
             <h2 className="text-[28px] font-bold">{copy.contactTitle}</h2>
             <p className="mt-4 text-[15px] text-white/80">MB „Gists Group“</p>
-            <p className="text-[15px] text-white/80">Vilnius, Lietuva</p>
+            <p className="text-[15px] text-white/80">{locale === 'lt' ? 'Vilnius, Lietuva' : 'Vilnius, Lithuania (EU)'}</p>
             <a href="mailto:info@lasersupply.org" className="mt-3 inline-block text-[15px] underline underline-offset-4">
               info@lasersupply.org
             </a>
@@ -305,7 +318,7 @@ const homeCopy: Record<Locale, {
     offers: 'This week',
     seeAll: 'View all',
     viewAll: 'View all',
-    warehouse: 'EU warehouse, ready to ship',
+    warehouse: 'Tracked EU & partner dispatch · 6–15 business days',
     about: 'Laser materials shop',
     aboutLead: 'Checked blanks for diode, CO2 and fiber',
     newsTitle: 'Subscribe for offers',
@@ -328,7 +341,7 @@ const homeCopy: Record<Locale, {
     offers: 'Savaitės pasiūlymai',
     seeAll: 'Žiūrėti viską',
     viewAll: 'Žiūrėti viską',
-    warehouse: 'ES sandėlis, paruošta siuntimui',
+    warehouse: 'Sekamas siuntimas iš ES ir partnerių sandėlių · 6–15 d. d.',
     about: 'Lazerio medžiagų parduotuvė',
     aboutLead: 'Patikrinti ruošiniai diodiniam, CO2 ir fiber lazeriui',
     newsTitle: 'Prenumeruokite naujienas ir geriausius pasiūlymus!',
@@ -351,7 +364,7 @@ const homeCopy: Record<Locale, {
     offers: 'Diese Woche',
     seeAll: 'Alles ansehen',
     viewAll: 'Alles ansehen',
-    warehouse: 'EU-Lager, versandbereit',
+    warehouse: 'Verfolgter Versand aus EU- & Partnerlagern · 6–15 Werktage',
     about: 'Shop für Lasermaterial',
     aboutLead: 'Geprüfte Rohlinge für Dioden-, CO2- und Faserlaser',
     newsTitle: 'Angebote abonnieren',
@@ -374,7 +387,7 @@ const homeCopy: Record<Locale, {
     offers: 'Cette semaine',
     seeAll: 'Tout voir',
     viewAll: 'Tout voir',
-    warehouse: 'Entrepôt UE, prêt à expédier',
+    warehouse: 'Expédition suivie UE & partenaires · 6–15 jours ouvrés',
     about: 'Boutique de matériaux laser',
     aboutLead: 'Supports contrôlés pour diode, CO2 et fibre',
     newsTitle: 'Recevoir les offres',
@@ -397,7 +410,7 @@ const homeCopy: Record<Locale, {
     offers: 'Esta semana',
     seeAll: 'Ver todo',
     viewAll: 'Ver todo',
-    warehouse: 'Almacén UE, listo para enviar',
+    warehouse: 'Envío con seguimiento UE y socios · 6–15 días hábiles',
     about: 'Tienda de materiales láser',
     aboutLead: 'Soportes comprobados para diodo, CO2 y fibra',
     newsTitle: 'Recibe ofertas',
@@ -420,7 +433,7 @@ const homeCopy: Record<Locale, {
     offers: 'W tym tygodniu',
     seeAll: 'Zobacz wszystko',
     viewAll: 'Zobacz wszystko',
-    warehouse: 'Magazyn UE, gotowe do wysyłki',
+    warehouse: 'Wysyłka ze śledzeniem UE i partnerzy · 6–15 dni rob.',
     about: 'Sklep z materiałami laserowymi',
     aboutLead: 'Sprawdzone bazy do diody, CO2 i fibera',
     newsTitle: 'Zapisz się na oferty',
@@ -443,7 +456,7 @@ const homeCopy: Record<Locale, {
     offers: 'Šonedēļ',
     seeAll: 'Skatīt visu',
     viewAll: 'Skatīt visu',
-    warehouse: 'ES noliktava, gatavs nosūtīšanai',
+    warehouse: 'Izsekojama piegāde ES un partneri · 6–15 darba dienas',
     about: 'Lāzera materiālu veikals',
     aboutLead: 'Pārbaudītas sagataves diodei, CO2 un šķiedrai',
     newsTitle: 'Pieteikties piedāvājumiem',
@@ -466,7 +479,7 @@ const homeCopy: Record<Locale, {
     offers: 'Sel nädalal',
     seeAll: 'Vaata kõike',
     viewAll: 'Vaata kõike',
-    warehouse: 'EL ladu, valmis saatmiseks',
+    warehouse: 'Jälgitav tarne EL-ist ja partneritelt · 6–15 tööpäeva',
     about: 'Lasermaterjalide pood',
     aboutLead: 'Kontrollitud toorikud dioodile, CO2-le ja fiibrile',
     newsTitle: 'Telli pakkumised',

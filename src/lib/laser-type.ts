@@ -261,6 +261,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'galia'],
     ['Engrave', 'graviravimas'],
     ['Cut', 'pjovimas'],
+    ['Bed:', 'Stalas:'],
     ['Bed', 'stalas'],
     ['Diode', 'diodas'],
   ],
@@ -276,6 +277,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'Leistung'],
     ['Engrave', 'Gravur'],
     ['Cut', 'Schnitt'],
+    ['Bed:', 'Druckbett:'],
     ['Bed', 'Bett'],
     ['Diode', 'Diode'],
   ],
@@ -291,6 +293,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'puissance'],
     ['Engrave', 'gravure'],
     ['Cut', 'découpe'],
+    ['Bed:', 'Plateau :'],
     ['Bed', 'plateau'],
     ['Diode', 'diode'],
   ],
@@ -306,6 +309,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'potencia'],
     ['Engrave', 'grabado'],
     ['Cut', 'corte'],
+    ['Bed:', 'Cama:'],
     ['Bed', 'cama'],
     ['Diode', 'diodo'],
   ],
@@ -321,6 +325,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'moc'],
     ['Engrave', 'grawer'],
     ['Cut', 'cięcie'],
+    ['Bed:', 'Stół:'],
     ['Bed', 'stół'],
     ['Diode', 'dioda'],
   ],
@@ -336,6 +341,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'jauda'],
     ['Engrave', 'gravēšana'],
     ['Cut', 'griešana'],
+    ['Bed:', 'Galds:'],
     ['Bed', 'galds'],
     ['Diode', 'diode'],
   ],
@@ -351,6 +357,7 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
     ['Power', 'võimsus'],
     ['Engrave', 'graveering'],
     ['Cut', 'lõikus'],
+    ['Bed:', 'Alus:'],
     ['Bed', 'alus'],
     ['Diode', 'diood'],
   ],
@@ -358,8 +365,126 @@ const settingPhrases: Record<Locale, Array<[string, string]>> = {
 
 export function settingLabel(value: string, locale: Locale) {
   if (locale === 'en' || !value) return value;
-  return settingPhrases[locale].reduce(
+  const extraPhrases: Record<Locale, Array<[string, string]>> = {
+    en: [],
+    lt: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Pozicionavimo laikiklis (tinka korio stalui ir aliuminio plokštėms)'],
+      ['Sub-Surface & Surface Laser Etching', 'Vidinis ir paviršinis lazerinis graviravimas'],
+      ['High-Purity K9 Crystal Set', 'Didelio grynumo K9 krištolo rinkinys'],
+      ['High-Density K9 Crystal', 'Didelio tankio K9 krištolas'],
+      ['High Power Diode', 'Didelės galios diodas'],
+      ['1 pass', '1 praėjimas'],
+    ],
+    de: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Positionierhilfe (passend für Wabenbett & Aluminiumplatten)'],
+      ['Sub-Surface & Surface Laser Etching', 'Innen- und Oberflächen-Lasergravur'],
+      ['High-Purity K9 Crystal Set', 'Hochreines K9-Kristall-Set'],
+      ['High-Density K9 Crystal', 'Hochdichtes K9-Kristallglas'],
+      ['High Power Diode', 'Hochleistungsdiode'],
+      ['1 pass', '1 Durchgang'],
+    ],
+    fr: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Gabarit de positionnement (compatible nid d’abeille et plaques alu)'],
+      ['Sub-Surface & Surface Laser Etching', 'Gravure laser interne et de surface'],
+      ['High-Purity K9 Crystal Set', 'Coffret cristal K9 haute pureté'],
+      ['High-Density K9 Crystal', 'Cristal K9 haute densité'],
+      ['High Power Diode', 'Diode haute puissance'],
+      ['1 pass', '1 passe'],
+    ],
+    es: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Soporte de posicionamiento (apto para nido de abeja y placas de aluminio)'],
+      ['Sub-Surface & Surface Laser Etching', 'Grabado láser interno y superficial'],
+      ['High-Purity K9 Crystal Set', 'Set de cristal K9 de alta pureza'],
+      ['High-Density K9 Crystal', 'Cristal K9 de alta densidad'],
+      ['High Power Diode', 'Diodo de alta potencia'],
+      ['1 pass', '1 pasada'],
+    ],
+    pl: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Uchwyt pozycjonujący (pasuje do stołu plaster miodu i płyt aluminiowych)'],
+      ['Sub-Surface & Surface Laser Etching', 'Grawerowanie laserowe wewnętrzne i powierzchniowe'],
+      ['High-Purity K9 Crystal Set', 'Zestaw kryształu K9 wysokiej czystości'],
+      ['High-Density K9 Crystal', 'Kryształ K9 o wysokiej gęstości'],
+      ['High Power Diode', 'Dioda dużej mocy'],
+      ['1 pass', '1 przejście'],
+    ],
+    lv: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Pozicionēšanas stiprinājums (der šūnveida galdam un alumīnija plāksnēm)'],
+      ['Sub-Surface & Surface Laser Etching', 'Iekšējā un virsmas lāzergravēšana'],
+      ['High-Purity K9 Crystal Set', 'Augstas tīrības K9 kristāla komplekts'],
+      ['High-Density K9 Crystal', 'Augsta blīvuma K9 kristāls'],
+      ['High Power Diode', 'Lieljaudas diode'],
+      ['1 pass', '1 gājiens'],
+    ],
+    et: [
+      ['Positioning Fixture (Fits on Honeycomb Bed & Aluminum Plates)', 'Positsioneerimisrakis (sobib kärgvoodile ja alumiiniumplaatidele)'],
+      ['Sub-Surface & Surface Laser Etching', 'Sisemine ja pinnapealne lasergraveerimine'],
+      ['High-Purity K9 Crystal Set', 'Kõrge puhtusega K9 kristallide komplekt'],
+      ['High-Density K9 Crystal', 'Suure tihedusega K9 kristall'],
+      ['High Power Diode', 'Suure võimsusega diood'],
+      ['1 pass', '1 läbimine'],
+    ],
+  };
+  return [...extraPhrases[locale], ...settingPhrases[locale]].reduce(
     (text, [from, to]) => text.replaceAll(from, to),
     value
   );
+}
+
+const badgeLabels: Record<string, Record<Locale, string>> = {
+  'Cloudray Original': {
+    en: 'Cloudray Original', lt: 'Cloudray Originalas', de: 'Cloudray Original', fr: 'Cloudray Original',
+    es: 'Cloudray Original', pl: 'Oryginał Cloudray', lv: 'Cloudray Oriģināls', et: 'Cloudray Originaal',
+  },
+  'Sculpfun Original': {
+    en: 'Sculpfun Original', lt: 'Sculpfun Originalas', de: 'Sculpfun Original', fr: 'Sculpfun Original',
+    es: 'Sculpfun Original', pl: 'Oryginał Sculpfun', lv: 'Sculpfun Oriģināls', et: 'Sculpfun Originaal',
+  },
+  'Ortur Original': {
+    en: 'Ortur Original', lt: 'Ortur Originalas', de: 'Ortur Original', fr: 'Ortur Original',
+    es: 'Ortur Original', pl: 'Oryginał Ortur', lv: 'Ortur Oriģināls', et: 'Ortur Originaal',
+  },
+  'Polymaker Certified': {
+    en: 'Polymaker Certified', lt: 'Polymaker Sertifikuota', de: 'Polymaker Zertifiziert', fr: 'Certifié Polymaker',
+    es: 'Certificado Polymaker', pl: 'Certyfikat Polymaker', lv: 'Polymaker Sertificēts', et: 'Polymaker Sertifitseeritud',
+  },
+  'Elegoo Certified': {
+    en: 'Elegoo Certified', lt: 'Elegoo Sertifikuota', de: 'Elegoo Zertifiziert', fr: 'Certifié Elegoo',
+    es: 'Certificado Elegoo', pl: 'Certyfikat Elegoo', lv: 'Elegoo Sertificēts', et: 'Elegoo Sertifitseeritud',
+  },
+  'Bestseller Blank': {
+    en: 'Bestseller Blank', lt: 'Populiariausias ruošinys', de: 'Bestseller-Rohling', fr: 'Support best-seller',
+    es: 'Soporte más vendido', pl: 'Bestsellerowa baza', lv: 'Pārdotākā sagatave', et: 'Menukas toorik',
+  },
+  'Batch Production Tool': {
+    en: 'Batch Production Tool', lt: 'Serijinės gamybos įrankis', de: 'Serienfertigungs-Tool', fr: 'Outil de production en série',
+    es: 'Herramienta de producción', pl: 'Narzędzie do produkcji seryjnej', lv: 'Sērijveida ražošanas rīks', et: 'Seeriatootmise tööriist',
+  },
+  'Eco FSC Certified': {
+    en: 'Eco FSC Certified', lt: 'Eco FSC Sertifikuota', de: 'Eco FSC-zertifiziert', fr: 'Certifié Eco FSC',
+    es: 'Certificado Eco FSC', pl: 'Certyfikat Eco FSC', lv: 'Eco FSC Sertificēts', et: 'Eco FSC Sertifitseeritud',
+  },
+  'Popular Maker Pack': {
+    en: 'Popular Maker Pack', lt: 'Populiarus kūrėjų rinkinys', de: 'Beliebtes Maker-Paket', fr: 'Pack créateur populaire',
+    es: 'Pack maker popular', pl: 'Popularny zestaw maker', lv: 'Populārs meistaru komplekts', et: 'Populaarne tegija pakk',
+  },
+  'Large Format Industrial': {
+    en: 'Large Format Industrial', lt: 'Didelio formato pramoninis', de: 'Großformat Industrie', fr: 'Grand format industriel',
+    es: 'Gran formato industrial', pl: 'Wielkoformatowy przemysłowy', lv: 'Lielformāta industriāls', et: 'Suureformaadiline tööstuslik',
+  },
+  'Premium Optical Glass': {
+    en: 'Premium Optical Glass', lt: 'Aukščiausios kokybės optinis stiklas', de: 'Premium-Optikglas', fr: 'Verre optique premium',
+    es: 'Cristal óptico premium', pl: 'Szkło optyczne premium', lv: 'Premium optiskais stikls', et: 'Premium optiline klaas',
+  },
+  'Maker Gift Set': {
+    en: 'Maker Gift Set', lt: 'Kūrėjo dovanų rinkinys', de: 'Maker-Geschenkset', fr: 'Coffret cadeau créateur',
+    es: 'Set de regalo maker', pl: 'Zestaw prezentowy maker', lv: 'Meistara dāvanu komplekts', et: 'Tegija kinkekomplekt',
+  },
+  'Heavyweight Crystal': {
+    en: 'Heavyweight Crystal', lt: 'Sunkaus svorio krištolas', de: 'Schweres Kristallglas', fr: 'Cristal massif',
+    es: 'Cristal de alto peso', pl: 'Masywny kryształ', lv: 'Smagsvara kristāls', et: 'Raskekaaluline kristall',
+  },
+};
+
+export function badgeLabel(badge: string, locale: Locale) {
+  return badgeLabels[badge]?.[locale] || badge;
 }

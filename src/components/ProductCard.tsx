@@ -7,7 +7,7 @@ import { Check } from 'lucide-react';
 import Image from 'next/image';
 import { Locale } from '@/lib/i18n';
 import { messages } from '@/lib/translations';
-import { laserTypeLabel } from '@/lib/laser-type';
+import { laserTypeLabel, badgeLabel } from '@/lib/laser-type';
 import { ProductModal } from './ProductModal';
 
 export function ProductCard({
@@ -49,7 +49,7 @@ export function ProductCard({
           />
           {product.badge && (
             <span className="absolute top-3 left-3 bg-[#9f241d] text-white text-[10px] font-bold uppercase tracking-wide px-2 py-1">
-              {product.badge}
+              {badgeLabel(product.badge, locale)}
             </span>
           )}
         </div>

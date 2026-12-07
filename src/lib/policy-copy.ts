@@ -47,7 +47,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Destinations and tracking',
         body: [
-          'Orders leave partner warehouses in Europe and abroad and go to your address or a parcel locker. After dispatch you receive an email with a **tracking number**.',
+          'Orders leave European and partner fulfillment centers and go to your address or a parcel locker. After dispatch you receive an email with a **tracking number**.',
           `Countries: ${countries}.`,
         ],
       },
@@ -88,7 +88,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Šalys ir sekimas',
         body: [
-          'Siunčiame iš partnerių sandėlių Europoje ir už jos ribų į jūsų adresą arba paštomatą. Išsiuntus gaunate laišką su **siuntos numeriu**.',
+          'Siunčiame iš Europos ir partnerių logistikos centrų į jūsų adresą arba paštomatą. Išsiuntus gaunate laišką su **siuntos numeriu**.',
           `Šalys: ${countries}.`,
         ],
       },
@@ -129,7 +129,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Länder und Sendungsverfolgung',
         body: [
-          'Der Versand erfolgt aus Partnerlagern in Europa und darüber hinaus an Ihre Adresse oder einen Paketautomaten. Nach dem Versand erhalten Sie eine E-Mail mit der **Sendungsnummer**.',
+          'Der Versand erfolgt aus europäischen und Partner-Logistikzentren an Ihre Adresse oder einen Paketautomaten. Nach dem Versand erhalten Sie eine E-Mail mit der **Sendungsnummer**.',
           `Länder: ${countries}.`,
         ],
       },
@@ -170,7 +170,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Destinations et suivi',
         body: [
-          'Les commandes partent d’entrepôts partenaires en Europe et ailleurs, vers votre adresse ou un point relais. Après l’expédition, vous recevez un e-mail avec le **numéro de suivi**.',
+          'Les commandes partent de centres logistiques européens et partenaires vers votre adresse ou un point relais. Après l’expédition, vous recevez un e-mail avec le **numéro de suivi**.',
           `Pays : ${countries}.`,
         ],
       },
@@ -211,7 +211,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Destinos y seguimiento',
         body: [
-          'Enviamos desde almacenes asociados en Europa y fuera de ella a tu dirección o a un punto de recogida. Al salir el pedido recibes un correo con el **número de seguimiento**.',
+          'Enviamos desde centros logísticos europeos y asociados a tu dirección o a un punto de recogida. Al salir el pedido recibes un correo con el **número de seguimiento**.',
           `Países: ${countries}.`,
         ],
       },
@@ -252,7 +252,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Kraje i śledzenie',
         body: [
-          'Wysyłka idzie z magazynów partnerskich w Europie i poza nią na Twój adres albo do automatu paczkowego. Po nadaniu dostajesz e-mail z **numerem przesyłki**.',
+          'Wysyłka idzie z europejskich i partnerskich centrów logistycznych na Twój adres albo do automatu paczkowego. Po nadaniu dostajesz e-mail z **numerem przesyłki**.',
           `Kraje: ${countries}.`,
         ],
       },
@@ -293,7 +293,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Valstis un izsekošana',
         body: [
-          'Sūtām no partneru noliktavām Eiropā un ārpus tās uz jūsu adresi vai pakomātu. Pēc nosūtīšanas saņemat e-pastu ar **sūtījuma numuru**.',
+          'Sūtām no Eiropas un partneru loģistikas centriem uz jūsu adresi vai pakomātu. Pēc nosūtīšanas saņemat e-pastu ar **sūtījuma numuru**.',
           `Valstis: ${countries}.`,
         ],
       },
@@ -334,7 +334,7 @@ export const shippingCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Riigid ja jälgimine',
         body: [
-          'Saadame partnerladudest Euroopas ja väljaspool seda sinu aadressile või pakiautomaati. Pärast väljastamist saad kirja **saadetise numbriga**.',
+          'Saadame Euroopa ja partnerite logistikakeskustest sinu aadressile või pakiautomaati. Pärast väljastamist saad kirja **saadetise numbriga**.',
           `Riigid: ${countries}.`,
         ],
       },
@@ -703,7 +703,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Delivery partners',
         body: [
-          'To send the order we share the recipient’s name, address and phone with the warehouse and the courier (DPD, Omniva, DHL, AliExpress Standard or Choice). We do not sell customer data.',
+          'To send the order we share the recipient’s name, address and phone with the fulfillment center and tracked EU and international couriers (DPD, Omniva, DHL). We do not sell customer data.',
         ],
       },
       {
@@ -737,7 +737,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Pristatymo partneriai',
         body: [
-          'Kad išsiųstume užsakymą, gavėjo vardą, adresą ir telefoną perduodame sandėliui ir vežėjui (DPD, Omniva, DHL, AliExpress Standard arba Choice). Klientų duomenų neparduodame.',
+          'Kad išsiųstume užsakymą, gavėjo vardą, adresą ir telefoną perduodame logistikos centrui ir sekamiems ES bei tarptautiniams vežėjams (DPD, Omniva, DHL). Klientų duomenų neparduodame.',
         ],
       },
       {
@@ -771,7 +771,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Versandpartner',
         body: [
-          'Für den Versand geben wir Name, Adresse und Telefon des Empfängers an das Lager und den Kurier weiter (DPD, Omniva, DHL, AliExpress Standard oder Choice). Kundendaten verkaufen wir nicht.',
+          'Für den Versand geben wir Name, Adresse und Telefon des Empfängers an das Logistikzentrum und verfolgte EU- sowie internationale Kurierdienste (DPD, Omniva, DHL) weiter. Kundendaten verkaufen wir nicht.',
         ],
       },
       {
@@ -805,7 +805,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Partenaires de livraison',
         body: [
-          'Pour expédier la commande, le nom, l’adresse et le téléphone du destinataire sont transmis à l’entrepôt et au transporteur (DPD, Omniva, DHL, AliExpress Standard ou Choice). Nous ne vendons pas les données clients.',
+          'Pour expédier la commande, le nom, l’adresse et le téléphone du destinataire sont transmis au centre logistique et aux transporteurs suivis européens et internationaux (DPD, Omniva, DHL). Nous ne vendons pas les données clients.',
         ],
       },
       {
@@ -839,7 +839,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Socios de envío',
         body: [
-          'Para enviar el pedido compartimos el nombre, la dirección y el teléfono del destinatario con el almacén y el mensajero (DPD, Omniva, DHL, AliExpress Standard o Choice). No vendemos datos de clientes.',
+          'Para enviar el pedido compartimos el nombre, la dirección y el teléfono del destinatario con el centro logístico y los transportistas con seguimiento europeos e internacionales (DPD, Omniva, DHL). No vendemos datos de clientes.',
         ],
       },
       {
@@ -873,7 +873,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Partnerzy dostawy',
         body: [
-          'Żeby wysłać zamówienie, imię, adres i telefon odbiorcy przekazujemy magazynowi i kurierowi (DPD, Omniva, DHL, AliExpress Standard albo Choice). Danych klientów nie sprzedajemy.',
+          'Żeby wysłać zamówienie, imię, adres i telefon odbiorcy przekazujemy centrum logistycznemu oraz śledzonym kurierom europejskim i międzynarodowym (DPD, Omniva, DHL). Danych klientów nie sprzedajemy.',
         ],
       },
       {
@@ -907,7 +907,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Piegādes partneri',
         body: [
-          'Lai nosūtītu pasūtījumu, saņēmēja vārdu, adresi un tālruni nododam noliktavai un pārvadātājam (DPD, Omniva, DHL, AliExpress Standard vai Choice). Klientu datus nepārdodam.',
+          'Lai nosūtītu pasūtījumu, saņēmēja vārdu, adresi un tālruni nododam loģistikas centram un izsekojamiem ES un starptautiskajiem pārvadātājiem (DPD, Omniva, DHL). Klientu datus nepārdodam.',
         ],
       },
       {
@@ -941,7 +941,7 @@ export const privacyCopy: Record<Locale, PolicyPage> = {
       {
         title: '3. Tarnepartnerid',
         body: [
-          'Tellimuse saatmiseks jagame saaja nime, aadressi ja telefoni lao ja kulleriga (DPD, Omniva, DHL, AliExpress Standard või Choice). Klientide andmeid me ei müü.',
+          'Tellimuse saatmiseks jagame saaja nime, aadressi ja telefoni logistikakeskuse ning jälgitavate EL-i ja rahvusvaheliste kulleritega (DPD, Omniva, DHL). Klientide andmeid me ei müü.',
         ],
       },
       {
