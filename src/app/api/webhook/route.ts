@@ -45,59 +45,82 @@ export async function POST(req: Request) {
       try {
         const rawItems = session.metadata?.order_items;
         const parsedItems: Array<{ id: string; q: number }> = rawItems ? JSON.parse(rawItems) : [];
-        
-        // CJ Dropshipping Dispatch
-        const cjProducts = parsedItems.map(item => {
-          return { vid: 'F3420747-900F-405B-A5C6-F47299BDA9CE', quantity: item.q };
-        });
 
-        if (cjProducts.length > 0 && address) {
-          const { createCjOrder } = await import('@/lib/cj-client');
-          cjOrderResult = await createCjOrder({
-            orderNumber: `LS-${orderId}`,
-            shippingZip: address.postal_code || '00000',
-            shippingCountry: address.country || 'Lithuania',
-            shippingCountryCode: address.country || 'LT',
-            shippingProvince: address.state || address.city || 'State',
-            shippingCity: address.city || 'City',
-            shippingAddress: [address.line1, address.line2].filter(Boolean).join(', ') || 'Address',
-            shippingCustomerName: customerName,
-            shippingPhone: customerPhone !== 'Not provided' ? customerPhone : '+37060000000',
-            logisticName: 'CJPacket Ordinary',
-            products: cjProducts,
-          });
-          console.log('📦 [CJ FULFILLMENT DISPATCHED]:', cjOrderResult);
-        }
-
-        // AliExpress Dropshipping Dispatch
         if (parsedItems.length > 0 && address) {
+          const { PRODUCTS } = await import('@/lib/products');
+
+          // CJ Dropshipping Dispatch (only for products with an explicit cj_vid)
+          const cjProducts = parsedItems.flatMap((item) => {
+            const prod = PRODUCTS.find((p) => p.id === item.id);
+            const cjVid = (prod as { cj_vid?: string } | undefined)?.cj_vid;
+            return cjVid ? [{ vid: cjVid, quantity: item.q }] : [];
+          });
+
+          if (cjProducts.length > 0) {
+            const { createCjOrder } = await import('@/lib/cj-client');
+            cjOrderResult = await createCjOrder({
+              orderNumber: `LS-${orderId}`,
+              shippingZip: address.postal_code || '00000',
+              shippingCountry: address.country || 'Lithuania',
+              shippingCountryCode: address.country || 'LT',
+              shippingProvince: address.state || address.city || 'State',
+              shippingCity: address.city || 'City',
+              shippingAddress: [address.line1, address.line2].filter(Boolean).join(', ') || 'Address',
+              shippingCustomerName: customerName,
+              shippingPhone: customerPhone !== 'Not provided' ? customerPhone : '+37060000000',
+              logisticName: 'CJPacket Ordinary',
+              products: cjProducts,
+            });
+            console.log('📦 [CJ FULFILLMENT DISPATCHED]:', cjOrderResult);
+          }
+
+          // AliExpress Dropshipping Dispatch (only for products with explicit aliexpress_product_id)
           const { placeAliExpressOrder, getAliExpressConfig } = await import('@/lib/aliexpress-client');
           const aliConfig = await getAliExpressConfig();
           if (aliConfig) {
-            // Find products in catalog to retrieve aliexpress_product_id or supplier_sku
-            const { PRODUCTS } = await import('@/lib/products');
-            const aliProducts = parsedItems
-              .map(item => {
-                const prod = PRODUCTS.find(p => p.id === item.id);
-                const aliPid = prod?.aliexpress_product_id || prod?.supplier_sku || '1005006248912345';
-                return {
-                  productId: aliPid,
-                  skuAttr: prod?.aliexpress_sku || '',
+            const aliProducts = parsedItems.flatMap((item) => {
+              const prod = PRODUCTS.find((p) => p.id === item.id);
+              if (!prod?.aliexpress_product_id) return [];
+              return [
+                {
+                  productId: prod.aliexpress_product_id,
+                  skuAttr: prod.aliexpress_sku || '',
                   productCount: item.q,
                   logisticsServiceName: 'AliExpress Standard Shipping',
-                };
-              })
-              .filter(Boolean);
+                },
+              ];
+            });
 
             if (aliProducts.length > 0) {
+              const COUNTRY_DIAL_CODES: Record<string, string> = {
+                LT: '+370', LV: '+371', EE: '+372', DE: '+49', FR: '+33', ES: '+34', PL: '+48',
+                SK: '+421', CZ: '+420', NL: '+31', BE: '+32', AT: '+43', IT: '+39', PT: '+351',
+                IE: '+353', SE: '+46', FI: '+358', DK: '+45', HU: '+36', RO: '+40', BG: '+359',
+                HR: '+385', SI: '+386', GR: '+30', LU: '+352', CY: '+357', MT: '+356',
+                US: '+1', GB: '+44', NO: '+47', CH: '+41',
+              };
+              const countryCode = (address.country || 'LT').toUpperCase();
+              const phoneCountry = COUNTRY_DIAL_CODES[countryCode] || '+370';
+              const rawPhone = customerPhone !== 'Not provided' ? customerPhone.replace(/[\s()-]/g, '') : '';
+              const dialDigits = phoneCountry.replace('+', '');
+              let mobileNo = rawPhone;
+              if (mobileNo.startsWith(phoneCountry)) {
+                mobileNo = mobileNo.slice(phoneCountry.length);
+              } else if (mobileNo.startsWith(`00${dialDigits}`)) {
+                mobileNo = mobileNo.slice(2 + dialDigits.length);
+              } else if (mobileNo.startsWith('+')) {
+                mobileNo = mobileNo.slice(1);
+              }
+              if (!mobileNo) mobileNo = '60000000';
+
               aliOrderResult = await placeAliExpressOrder({
                 outOrderId: `LS-${orderId}`,
                 shippingAddress: {
                   contactPerson: customerName,
                   fullName: customerName,
-                  phoneCountry: customerPhone.startsWith('+') ? customerPhone.slice(0, 4) : '+370',
-                  mobileNo: customerPhone !== 'Not provided' ? customerPhone : '+37060000000',
-                  country: address.country || 'LT',
+                  phoneCountry,
+                  mobileNo,
+                  country: countryCode,
                   province: address.state || address.city || 'State',
                   city: address.city || 'City',
                   address: [address.line1, address.line2].filter(Boolean).join(', ') || 'Address',

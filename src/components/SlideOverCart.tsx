@@ -84,10 +84,10 @@ export function SlideOverCart({ locale = 'en' }: { locale?: Locale }) {
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#ffffff] text-[#1c1c1a] border-l border-[#ddd9cf] flex flex-col shadow-2xl">
+      <div className="fixed inset-y-0 right-0 max-w-full w-full flex justify-end pl-4 sm:pl-10">
+        <div className="w-full max-w-md bg-[#ffffff] text-[#1c1c1a] border-l border-[#ddd9cf] flex flex-col shadow-2xl overflow-x-hidden">
           {/* Header */}
-          <div className="p-5 border-b border-[#ddd9cf] flex items-center justify-between bg-[#fafaf8]">
+          <div className="p-4 sm:p-5 border-b border-[#ddd9cf] flex items-center justify-between gap-2 bg-[#fafaf8]">
             <div className="flex items-center gap-2">
               <span className="bg-[#9f241d] text-white p-1 font-bold">
                 <Zap className="w-3.5 h-3.5 fill-[#f0c84a]" />
@@ -106,14 +106,15 @@ export function SlideOverCart({ locale = 'en' }: { locale?: Locale }) {
           </div>
 
           {/* Free Shipping Bar */}
-          <div className="px-5 py-3 bg-emerald-50/80 border-b border-emerald-200/60 text-xs">
+          <div className="px-4 sm:px-5 py-3 bg-emerald-50/80 border-b border-emerald-200/60 text-xs">
             <span className="text-emerald-800 font-bold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" /> {t.freeShippingUnlocked}
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span className="min-w-0">{t.freeShippingUnlocked}</span>
             </span>
           </div>
 
           {/* Cart Items List */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-3">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-3">
             {items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center text-[#5f5e58] space-y-3">
                 <p className="text-sm">{t.cartEmpty}</p>
@@ -177,12 +178,12 @@ export function SlideOverCart({ locale = 'en' }: { locale?: Locale }) {
 
           {/* Footer */}
           {items.length > 0 && (
-            <div className="p-5 border-t border-[#ddd9cf] bg-[#fafaf8] space-y-3.5">
+            <div className="p-4 sm:p-5 border-t border-[#ddd9cf] bg-[#fafaf8] space-y-3.5">
               {/* Shipping & Guarantees breakdown */}
               <div className="space-y-1.5 pb-2.5 border-b border-[#e5e2da] text-[12px]">
-                <div className="flex justify-between items-center text-[#5f5e58]">
-                  <span className="font-medium">{t.freeTrackedShipping}</span>
-                  <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
+                <div className="flex justify-between items-center gap-2 text-[#5f5e58]">
+                  <span className="font-medium min-w-0">{t.freeTrackedShipping}</span>
+                  <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px] shrink-0 whitespace-nowrap">
                     {t.shippingCost || '0.00 €'}
                   </span>
                 </div>
@@ -194,9 +195,9 @@ export function SlideOverCart({ locale = 'en' }: { locale?: Locale }) {
                 </div>
               </div>
 
-              <div className="flex justify-between items-baseline">
-                <span className="text-[12px] font-bold text-[#5f5e58]">{t.totalWithVat}</span>
-                <span className="text-xl font-bold text-[#9f241d]">
+              <div className="flex justify-between items-baseline gap-2">
+                <span className="text-[12px] font-bold text-[#5f5e58] min-w-0">{t.totalWithVat}</span>
+                <span className="text-xl font-bold text-[#9f241d] shrink-0 whitespace-nowrap">
                   {totalPrice.toFixed(2)} €
                 </span>
               </div>
