@@ -52,12 +52,13 @@ export default async function LocalizedHomePage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ code?: string; success?: string; session_id?: string }>;
+  searchParams?: Promise<{ code?: string; success?: string; session_id?: string; product?: string }>;
 }) {
   const resolvedParams = await params;
   const resolvedSearchParams = searchParams ? await searchParams : {};
   const authCode = resolvedSearchParams?.code;
   const isSuccess = resolvedSearchParams?.success === 'true';
+  const initialProductId = resolvedSearchParams?.product;
   const locale = (locales.includes(resolvedParams.locale as Locale)
     ? resolvedParams.locale
     : defaultLocale) as Locale;
@@ -109,7 +110,7 @@ export default async function LocalizedHomePage({
               price: p.price.toFixed(2),
               priceCurrency: 'EUR',
               availability: 'https://schema.org/InStock',
-              url: `https://lasersupply.org/${locale}#${p.id}`,
+              url: `https://lasersupply.org/${locale}?product=${p.id}`,
               priceValidUntil: '2027-12-31',
               validFrom: '2026-01-01T00:00:00Z',
               shippingDetails: {
@@ -225,7 +226,7 @@ export default async function LocalizedHomePage({
           <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#1b283a]">
             {copy.offers}
           </h2>
-          <CatalogWithSidebar locale={locale} />
+          <CatalogWithSidebar locale={locale} initialProductId={initialProductId} />
         </section>
 
         <section className="grid lg:grid-cols-[280px_1fr] bg-white overflow-hidden">

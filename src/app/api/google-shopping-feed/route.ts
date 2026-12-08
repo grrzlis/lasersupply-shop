@@ -75,7 +75,7 @@ export async function GET(req: Request) {
       // Localized name & description
       const title = p.name_i18n?.[locale] || p.name;
       const description = p.description_i18n?.[locale] || p.description;
-      const productLink = `${baseUrl}/${locale}#${p.id}`;
+      const productLink = `${baseUrl}/${locale}?product=${p.id}`;
       const mainImage = p.images?.[0] || 'https://lasersupply.org/icon-512.png';
       const additionalImages = (p.images || []).slice(1, 5);
       const googleCat = getGoogleCategory(p.category_id);

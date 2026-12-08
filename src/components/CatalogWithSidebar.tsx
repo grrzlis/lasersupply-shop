@@ -20,14 +20,18 @@ const BRAND_LOGOS: Record<string, string> = {
 export function CatalogWithSidebar({
   products = PRODUCTS,
   locale = 'en',
+  initialProductId,
 }: {
   products?: Product[];
   locale?: Locale;
+  initialProductId?: string;
 }) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [activeBrand, setActiveBrand] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [hashProduct, setHashProduct] = useState<Product | null>(null);
+  const [hashProduct, setHashProduct] = useState<Product | null>(() =>
+    initialProductId ? products.find((p) => p.id === initialProductId) || null : null
+  );
 
   useEffect(() => {
     const handleCategoryEvent = (event: Event) => {
@@ -47,9 +51,21 @@ export function CatalogWithSidebar({
       if (typeof detail === 'string') setSearchQuery(detail);
     };
 
-    const handleHash = () => {
+    const syncProductFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const queryProductId = params.get('product');
+      if (queryProductId) {
+        const matched = products.find((p) => p.id === queryProductId);
+        if (matched) {
+          setHashProduct(matched);
+          return;
+        }
+      }
       const hash = window.location.hash.replace('#', '');
-      if (!hash) return;
+      if (!hash) {
+        setHashProduct(null);
+        return;
+      }
       if (hash.startsWith('cat_')) {
         setActiveCategory(hash);
         return;
@@ -63,23 +79,35 @@ export function CatalogWithSidebar({
     window.addEventListener('filter-category', handleCategoryEvent);
     window.addEventListener('filter-catalog', handleCatalogFilter);
     window.addEventListener('catalog-search', handleSearch);
-    window.addEventListener('hashchange', handleHash);
-    handleHash();
+    window.addEventListener('hashchange', syncProductFromUrl);
+    window.addEventListener('popstate', syncProductFromUrl);
+    syncProductFromUrl();
 
     return () => {
       window.removeEventListener('filter-category', handleCategoryEvent);
       window.removeEventListener('filter-catalog', handleCatalogFilter);
       window.removeEventListener('catalog-search', handleSearch);
-      window.removeEventListener('hashchange', handleHash);
+      window.removeEventListener('hashchange', syncProductFromUrl);
+      window.removeEventListener('popstate', syncProductFromUrl);
     };
   }, [products]);
 
   const handleCloseHashModal = () => {
     setHashProduct(null);
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const hash = window.location.hash.replace('#', '');
-      if (products.some((p) => p.id === hash)) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      let changed = false;
+      if (url.searchParams.has('product')) {
+        url.searchParams.delete('product');
+        changed = true;
+      }
+      const hash = url.hash.replace('#', '');
+      if (hash && products.some((p) => p.id === hash)) {
+        url.hash = '';
+        changed = true;
+      }
+      if (changed) {
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
       }
     }
   };
